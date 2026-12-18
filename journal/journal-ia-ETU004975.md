@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-18 14:48| Claude | change du structure ajoutant /Controllers /models | gardee |  | |
-| 2 | | | | | | |
+| 1 | 2026-12-18 14:48| Claude | change du structure ajoutant /Controllers /models | gardee |  | d1640b0|
+| 2 | 2026-12-18 15:30| Claude  | validation des dates | gardee(je ne sais pas les formats date en php) | | |
 
 ## Bilan personnel
 
