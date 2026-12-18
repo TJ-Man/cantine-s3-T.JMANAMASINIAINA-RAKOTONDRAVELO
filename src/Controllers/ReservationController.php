@@ -4,8 +4,11 @@ namespace App\Controllers;
 
 use App\Models\Menu;
 use App\Models\Reservation;
+use App\Models\Disponibilite;
 use Flight;
 use DateTime;
+
+
 class ReservationController
 {
     private function r1($client, $couverts, $menu)
@@ -73,7 +76,12 @@ class ReservationController
         if ($erreur === null) {
             $erreur = $this->r2($debut, $fin);
         }
-        // R3 et R4 : B  ajoute ici (T3)
+        if ($erreur === null) {
+            $erreur = Disponibilite::r3($debut, $dateJour);
+        }
+        if ($erreur === null) {
+            $erreur = Disponibilite::r4((int) $couverts, $debut, $fin);
+        }
 
         if ($erreur !== null) {
             $this->afficher($erreur, 'erreur', $saisie, $dateJour);
