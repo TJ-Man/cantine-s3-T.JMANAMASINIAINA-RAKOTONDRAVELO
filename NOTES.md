@@ -2,10 +2,10 @@
 
 ## Le binôme
 
-|            | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-| ---------- | ------------- | ----------------- | ---------------------------- |
-| Étudiant A |               | ETU004975         | TJ-Man                       |
-| Étudiant B |               | ETU004836         | Tsiaro-rak                   |
+|            | Nom et prénom                 | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | ----------------------------- | ----------------- | ---------------------------- |
+| Étudiant A | T.J MANAMASINIAINA            | ETU004975         | TJ-Man                       |
+| Étudiant B | RAKOTONDRAVELO TSIARO NY AINA | ETU004836         | Tsiaro-rak                   |
 
 Adresse du dépôt public : 
 
