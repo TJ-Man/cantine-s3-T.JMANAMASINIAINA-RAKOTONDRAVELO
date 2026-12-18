@@ -23,6 +23,7 @@ Flight::route('GET /', function () {
     ]);
 });
 Flight::route('POST /reserver', [ReservationController::class, 'reserver']);
+Flight::route('POST /annuler/@id', [ReservationController::class, 'annuler']);
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();

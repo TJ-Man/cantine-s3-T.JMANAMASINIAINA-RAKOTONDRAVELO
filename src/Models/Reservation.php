@@ -84,4 +84,24 @@ class Reservation
 
         return null;
     }
+    public static function trouver($id)
+    {
+        $stmt = Database::connexion()->prepare('SELECT * FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $ligne = $stmt->fetch();
+        return $ligne === false ? null : $ligne;
+    }
+    public static function annuler($id, $dateAnnulation, $remboursement)
+    {
+        $stmt = Database::connexion()->prepare(
+            "UPDATE reservations
+                SET statut = 'annulee', date_annulation = :date_annulation, remboursement = :remboursement
+              WHERE id = :id AND statut = 'confirmee'"
+        );
+        $stmt->execute([
+            ':date_annulation' => $dateAnnulation,
+            ':remboursement' => $remboursement,
+            ':id' => $id,
+        ]);
+    }
 }
