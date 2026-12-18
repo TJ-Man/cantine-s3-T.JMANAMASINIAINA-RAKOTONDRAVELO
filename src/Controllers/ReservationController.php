@@ -100,6 +100,44 @@ class ReservationController
             $dateJour
         );
     }
+        // POST /annuler/@id 
+    public function annuler($id)
+    {
+        $dateJour = $this->lire('date_jour');
+        $reservation = ctype_digit($id) ? Reservation::trouver((int) $id) : null;
+        if ($reservation === null) {
+            $this->afficher('R8 : numéro de réservation inconnu.', 'erreur', [], $dateJour);
+            return;
+        }
+        if ($this->lireDate($dateJour) === null) {
+            $this->afficher('R8 : date du jour invalide (format AAAA-MM-JJ).', 'erreur', [], $dateJour);
+            return;
+        }
+        if ($reservation['statut'] === 'annulee') {
+            $this->afficher('R8 : cette réservation est déjà annulée.', 'erreur', [], $dateJour);
+            return;
+        }
+        $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($reservation['date_debut']))->format('%r%a');
+        if ($ecart < 0) {
+            $this->afficher('R8 : la réservation a déjà commencé, annulation impossible.', 'erreur', [], $dateJour);
+            return;
+        }
+        if ($ecart >= 7) {
+            $pourcentage = 100;
+        } elseif ($ecart >= 3) {
+            $pourcentage = 50;
+        } else {
+            $pourcentage = 0;
+        }
+        $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+        Reservation::annuler((int) $id, $dateJour, $remboursement);
+
+        $this->afficher(
+            'Réservation n° ' . $id . ' annulée. Remboursement : '
+                . number_format($remboursement, 0, '', ' ') . ' Ar (' . $pourcentage . ' %).',
+            'succes', [], $dateJour
+        );
+    }
     private function lire($cle)
     {
         $donnees = Flight::request()->data->getData();
