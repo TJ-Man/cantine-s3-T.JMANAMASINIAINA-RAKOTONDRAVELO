@@ -7,10 +7,8 @@ use DateTime;
 
 class Disponibilite
 {
-    // R3 : le premier jour tombe au moins 2 jours après la date du jour
     public static function r3($debut, $dateJour)
     {
-        // Écart signé en jours entre la date du jour et le premier jour
         $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($debut))->format('%r%a');
 
         if ($ecart < 2) {
@@ -19,13 +17,11 @@ class Disponibilite
         return null;
     }
 
-    // R4 : pour chaque jour, déjà réservés + demandés <= 120
     public static function r4($couverts, $debut, $fin)
     {
         $jour = new DateTime($debut);
         $dernier = new DateTime($fin);
 
-        // On teste chaque jour de la période : un seul jour en dépassement suffit pour refuser
         while ($jour <= $dernier) {
             $texte = $jour->format('Y-m-d');
 
@@ -38,7 +34,6 @@ class Disponibilite
         return null;
     }
 
-    // Couverts déjà réservés un jour donné : seulement les réservations CONFIRMÉES
     private static function couvertsReserves($jour)
     {
         $stmt = Database::connexion()->prepare(
