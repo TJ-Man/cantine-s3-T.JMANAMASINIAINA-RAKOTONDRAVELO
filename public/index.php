@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Controllers\ReservationController;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -21,7 +22,7 @@ Flight::route('GET /', function () {
         'dateJour' => '2026-03-02',
     ]);
 });
-
+Flight::route('POST /reserver', [ReservationController::class, 'reserver']);
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
