@@ -4,12 +4,12 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | | ETU004975 | TJ-Man|
+| Étudiant B | | ETU004836 | Tsiaro-rak|
 
 Adresse du dépôt public : 
 
----
+https://github.com/TJ-Man/cantine-s3-T.JMANAMASINIAINA-RAKOTONDRAVELO
 
 ## Aide-mémoire
 
