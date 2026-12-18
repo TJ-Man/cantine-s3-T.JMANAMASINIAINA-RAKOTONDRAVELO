@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\Menu;
 use App\Models\Reservation;
 use App\Models\Disponibilite;
+use App\Models\Prix;
 use Flight;
 use DateTime;
 
@@ -90,9 +91,14 @@ class ReservationController
 
 
         //montant
-        $montant = 0;
+        $montant = Prix::calculer($menu, (int) $couverts, $debut, $fin, $dateJour);
         $id = Reservation::creer($client, $menu, (int) $couverts, $debut, $fin, $montant, $dateJour);
-        $this->afficher('Réservation n° ' . $id . ' enregistrée. Montant : 0 Ar.', 'succes', [], $dateJour);
+        $this->afficher(
+            'Réservation n° ' . $id . ' enregistrée. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.',
+            'succes',
+            [],
+            $dateJour
+        );
     }
     private function lire($cle)
     {

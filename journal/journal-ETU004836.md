@@ -12,11 +12,11 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-| ---- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-|      |       |                |                                 |                                          |
-|      |       |                |                                 |                                          |
-|      |       |                |                                 |                                          |
+| Date             | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque)                |
+| ---------------- | ----- | -------------- | ------------------------------- | ------------------------------------------------------- |
+| 2026-12-18 16:22 | T3    | 001c8a9        | N1-15-24                        | T.J a relu la fonction verifierR3R4, tout semblre juste |
+|                  |       |                |                                 |                                                         |
+|                  |       |                |                                 |                                                         |
 
 ## Difficultés rencontrées
 
